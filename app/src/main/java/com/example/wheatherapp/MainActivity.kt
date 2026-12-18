@@ -21,9 +21,13 @@ class MainActivity : ComponentActivity() {
         val langManager = LangManager(applicationContext)
 
         setContent {
-            var currentTheme by remember { mutableStateOf(prefs.theme) }
-            var currentLang by remember { mutableStateOf(prefs.language) }
-            var selectedCity by remember { mutableStateOf(Cities.byId(prefs.cityId)) }
+            val currentTheme by prefs.themeFlow.collectAsState(initial = AppTheme.SYSTEM)
+            val currentLang by prefs.languageFlow.collectAsState(initial = "system")
+            val cityId by prefs.cityIdFlow.collectAsState(initial = Cities.default.id)
+            val tempUnit by prefs.tempUnitFlow.collectAsState(initial = TempUnit.CELSIUS)
+            val windUnit by prefs.windUnitFlow.collectAsState(initial = WindUnit.MS)
+
+            val selectedCity = remember(cityId) { Cities.byId(cityId) }
             var showSettings by remember { mutableStateOf(false) }
 
             val tr: (String) -> String = remember(currentLang) {
@@ -41,8 +45,8 @@ class MainActivity : ComponentActivity() {
             var weatherState by remember { mutableStateOf<WeatherUiState>(WeatherUiState.Loading) }
             val scope = rememberCoroutineScope()
 
-            var tempUnit by remember { mutableStateOf(prefs.tempUnit) }
-            var windUnit by remember { mutableStateOf(prefs.windUnit) }
+//            var tempUnit by remember { mutableStateOf(prefs.tempUnit) }
+//            var windUnit by remember { mutableStateOf(prefs.windUnit) }
 
             fun loadWeather() {
                 weatherState = WeatherUiState.Loading
@@ -77,24 +81,19 @@ class MainActivity : ComponentActivity() {
                             tempUnit = tempUnit,
                             windUnit = windUnit,
                             onThemeChange = {
-                                currentTheme = it
-                                prefs.theme = it
+                                scope.launch { prefs.setTheme(it) }
                             },
                             onLangChange = {
-                                currentLang = it
-                                prefs.language = it
+                                scope.launch { prefs.setLanguage(it) }
                             },
                             onCityChange = {
-                                selectedCity = it
-                                prefs.cityId = it.id
+                                scope.launch { prefs.setCityId(it.id) }
                             },
                             onTempUnitChange = {
-                                tempUnit = it
-                                prefs.tempUnit = it
+                                scope.launch { prefs.setTempUnit(it) }
                             },
                             onWindUnitChange = {
-                                windUnit = it
-                                prefs.windUnit = it
+                                scope.launch { prefs.setWindUnit(it) }
                             },
                             onBack = { showSettings = false }
                         )
