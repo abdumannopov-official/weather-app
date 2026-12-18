@@ -3,10 +3,12 @@ package com.example.wheatherapp
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,9 +32,6 @@ fun WeatherScreen(
             TopAppBar(
                 title = { Text(tr("app_name")) },
                 actions = {
-                    IconButton(onClick = onRefresh) {
-                        Icon(Icons.Default.Refresh, contentDescription = tr("refresh"))
-                    }
                     IconButton(onClick = onOpenSettings) {
                         Icon(Icons.Default.Settings, contentDescription = tr("settings"))
                     }
@@ -40,100 +39,112 @@ fun WeatherScreen(
             )
         }
     ) { padding ->
-        Column(
+        PullToRefreshBox(
+            isRefreshing = state is WeatherUiState.Loading,
+            onRefresh = onRefresh,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
         ) {
-            Text(
-                text = tr(city.nameKey),
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold
-            )
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(24.dp),
 
-            Spacer(modifier = Modifier.height(24.dp))
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = tr(city.nameKey),
+                    style = MaterialTheme.typography.headlineLarge,
+                    fontWeight = FontWeight.Bold
+                )
 
-            when (state) {
-                is WeatherUiState.Loading -> {
-                    CircularProgressIndicator()
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(tr("loading"))
-                }
+                Spacer(modifier = Modifier.height(24.dp))
 
-                is WeatherUiState.Error -> {
-                    Text(
-                        text = tr("error"),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.titleMedium
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Button(onClick = onRefresh) {
-                        Text(tr("refresh"))
+                when (state) {
+                    is WeatherUiState.Loading -> {
+                        CircularProgressIndicator()
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(tr("loading"))
                     }
-                }
 
-                is WeatherUiState.Success -> {
-                    val data = state.data
-                    Text(
-                        text = "${data.temperature.toInt()}${tempUnit.symbol}",
-                        fontSize = 64.sp,
-                        fontWeight = FontWeight.Light
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = tr(WeatherApi.weatherCodeToKey(data.weatherCode)),
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-
-                    Spacer(modifier = Modifier.height(32.dp))
-
-                    Card(modifier = Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(20.dp),
-                            horizontalArrangement = Arrangement.SpaceEvenly
-                        ) {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(tr("wind"), style = MaterialTheme.typography.labelLarge)
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    "${data.windSpeed} ${tr(windUnit.labelKey)}",
-                                    style = MaterialTheme.typography.titleMedium
-                                )
-                            }
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(tr("humidity"), style = MaterialTheme.typography.labelLarge)
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    "${data.humidity}%",
-                                    style = MaterialTheme.typography.titleMedium
-                                )
-                            }
+                    is WeatherUiState.Error -> {
+                        Text(
+                            text = tr("error"),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Button(onClick = onRefresh) {
+                            Text(tr("refresh"))
                         }
                     }
 
-                    if (data.daily.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(28.dp))
-
+                    is WeatherUiState.Success -> {
+                        val data = state.data
                         Text(
-                            text = tr("week_forecast"),
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(bottom = 12.dp)
+                            text = "${data.temperature.toInt()}${tempUnit.symbol}",
+                            fontSize = 64.sp,
+                            fontWeight = FontWeight.Light
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = tr(WeatherApi.weatherCodeToKey(data.weatherCode)),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.primary
                         )
 
-                        LazyRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            items(data.daily) { day ->
-                                DailyForecastCard(day = day, tr = tr)
+                        Spacer(modifier = Modifier.height(32.dp))
+
+                        Card(modifier = Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(20.dp),
+                                horizontalArrangement = Arrangement.SpaceEvenly
+                            ) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(tr("wind"), style = MaterialTheme.typography.labelLarge)
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        "${data.windSpeed} ${tr(windUnit.labelKey)}",
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                }
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(
+                                        tr("humidity"),
+                                        style = MaterialTheme.typography.labelLarge
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        "${data.humidity}%",
+                                        style = MaterialTheme.typography.titleMedium
+                                    )
+                                }
+                            }
+                        }
+
+                        if (data.daily.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(28.dp))
+
+                            Text(
+                                text = tr("week_forecast"),
+                                style = MaterialTheme.typography.titleMedium,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(bottom = 12.dp)
+                            )
+
+                            LazyRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                items(data.daily) { day ->
+                                    DailyForecastCard(day = day, tr = tr)
+                                }
                             }
                         }
                     }
