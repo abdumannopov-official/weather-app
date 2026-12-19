@@ -30,6 +30,14 @@ class MainActivity : ComponentActivity() {
             val selectedCity = remember(cityId) { Cities.byId(cityId) }
             var showSettings by remember { mutableStateOf(false) }
 
+            val settings = AppSettings(
+                theme = currentTheme,
+                lang = currentLang,
+                city = selectedCity,
+                tempUnit = tempUnit,
+                windUnit = windUnit
+            )
+
             val tr: (String) -> String = remember(currentLang) {
                 langManager.loadLanguage(currentLang)
                 val fn: (String) -> String = { key -> langManager.tr(key) }
@@ -45,8 +53,6 @@ class MainActivity : ComponentActivity() {
             var weatherState by remember { mutableStateOf<WeatherUiState>(WeatherUiState.Loading) }
             val scope = rememberCoroutineScope()
 
-//            var tempUnit by remember { mutableStateOf(prefs.tempUnit) }
-//            var windUnit by remember { mutableStateOf(prefs.windUnit) }
 
             fun loadWeather() {
                 weatherState = WeatherUiState.Loading
@@ -75,25 +81,15 @@ class MainActivity : ComponentActivity() {
                         SettingsScreen(
                             tr = tr,
                             availableLangs = langManager.getAvailableLanguages(),
-                            currentTheme = currentTheme,
-                            currentLang = currentLang,
-                            selectedCity = selectedCity,
-                            tempUnit = tempUnit,
-                            windUnit = windUnit,
-                            onThemeChange = {
-                                scope.launch { prefs.setTheme(it) }
-                            },
-                            onLangChange = {
-                                scope.launch { prefs.setLanguage(it) }
-                            },
-                            onCityChange = {
-                                scope.launch { prefs.setCityId(it.id) }
-                            },
-                            onTempUnitChange = {
-                                scope.launch { prefs.setTempUnit(it) }
-                            },
-                            onWindUnitChange = {
-                                scope.launch { prefs.setWindUnit(it) }
+                            settings = settings,
+                            onSettingsChange = { new ->
+                                scope.launch {
+                                    if (new.theme != settings.theme) prefs.setTheme(new.theme)
+                                    if (new.lang != settings.lang) prefs.setLanguage(new.lang)
+                                    if (new.city.id != settings.city.id) prefs.setCityId(new.city.id)
+                                    if (new.tempUnit != settings.tempUnit) prefs.setTempUnit(new.tempUnit)
+                                    if (new.windUnit != settings.windUnit) prefs.setWindUnit(new.windUnit)
+                                }
                             },
                             onBack = { showSettings = false }
                         )

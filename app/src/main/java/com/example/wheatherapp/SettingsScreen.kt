@@ -16,16 +16,8 @@ import androidx.compose.ui.unit.dp
 fun SettingsScreen(
     tr: (String) -> String,
     availableLangs: List<String>,
-    currentTheme: AppTheme,
-    currentLang: String,
-    selectedCity: City,
-    tempUnit: TempUnit,
-    windUnit: WindUnit,
-    onThemeChange: (AppTheme) -> Unit,
-    onLangChange: (String) -> Unit,
-    onCityChange: (City) -> Unit,
-    onTempUnitChange: (TempUnit) -> Unit,
-    onWindUnitChange: (WindUnit) -> Unit,
+    settings: AppSettings,
+    onSettingsChange: (AppSettings) -> Unit,
     onBack: () -> Unit
 ) {
     Scaffold(
@@ -51,81 +43,37 @@ fun SettingsScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(tr("theme"), style = MaterialTheme.typography.titleMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(
-                        selected = currentTheme == AppTheme.SYSTEM,
-                        onClick = { onThemeChange(AppTheme.SYSTEM) },
-                        label = { Text(tr("theme_system")) }
-                    )
-                    FilterChip(
-                        selected = currentTheme == AppTheme.LIGHT,
-                        onClick = { onThemeChange(AppTheme.LIGHT) },
-                        label = { Text(tr("theme_light")) }
-                    )
-                    FilterChip(
-                        selected = currentTheme == AppTheme.DARK,
-                        onClick = { onThemeChange(AppTheme.DARK) },
-                        label = { Text(tr("theme_dark")) }
-                    )
-                }
-            }
+            SettingsSection(
+                title = tr("theme"),
+                items = AppTheme.entries,
+                selectedItem = settings.theme,
+                itemLabel = { tr("theme_${it.key}") },
+                onSelect = { onSettingsChange(settings.copy(theme = it)) }
+            )
 
-            HorizontalDivider()
+            SettingsSection(
+                title = tr("language"),
+                items = listOf("system") + availableLangs,
+                selectedItem = settings.lang,
+                itemLabel = { code -> if (code == "system") tr("lang_system") else code.uppercase() },
+                onSelect = { onSettingsChange(settings.copy(lang = it)) }
+            )
 
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(tr("language"), style = MaterialTheme.typography.titleMedium)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    FilterChip(
-                        selected = currentLang == "system",
-                        onClick = { onLangChange("system") },
-                        label = { Text(tr("lang_system")) }
-                    )
-                    availableLangs.forEach { code ->
-                        FilterChip(
-                            selected = currentLang == code,
-                            onClick = { onLangChange(code) },
-                            label = { Text(code.uppercase()) }
-                        )
-                    }
-                }
-            }
+            SettingsSection(
+                title = tr("temp_unit"),
+                items = TempUnit.entries,
+                selectedItem = settings.tempUnit,
+                itemLabel = { it.symbol },
+                onSelect = { onSettingsChange(settings.copy(tempUnit = it)) }
+            )
 
-            HorizontalDivider()
-
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(tr("temp_unit"), style = MaterialTheme.typography.titleMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    TempUnit.entries.forEach { unit ->
-                        FilterChip(
-                            selected = tempUnit == unit,
-                            onClick = { onTempUnitChange(unit) },
-                            label = { Text(unit.symbol) }
-                        )
-                    }
-                }
-            }
-
-            HorizontalDivider()
-
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(tr("wind_unit"), style = MaterialTheme.typography.titleMedium)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    WindUnit.entries.forEach { unit ->
-                        FilterChip(
-                            selected = windUnit == unit,
-                            onClick = { onWindUnitChange(unit) },
-                            label = { Text(tr(unit.labelKey)) }
-                        )
-                    }
-                }
-            }
-
-            HorizontalDivider()
+            SettingsSection(
+                title = tr("wind_unit"),
+                items = WindUnit.entries,
+                selectedItem = settings.windUnit,
+                itemLabel = { tr(it.labelKey) },
+                onSelect = { onSettingsChange(settings.copy(windUnit = it)) }
+            )
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(tr("city"), style = MaterialTheme.typography.titleMedium)
@@ -135,11 +83,11 @@ fun SettingsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         RadioButton(
-                            selected = selectedCity.id == city.id,
-                            onClick = { onCityChange(city) }
+                            selected = settings.city.id == city.id,
+                            onClick = { onSettingsChange(settings.copy(city = city)) }
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        TextButton(onClick = { onCityChange(city) }) {
+                        TextButton(onClick = { onSettingsChange(settings.copy(city =  city)) }) {
                             Text(
                                 text = tr(city.nameKey),
                                 style = MaterialTheme.typography.bodyLarge
@@ -150,4 +98,30 @@ fun SettingsScreen(
             }
         }
     }
+}
+
+@Composable
+private fun <T> SettingsSection(
+    title: String,
+    items: List<T>,
+    selectedItem: T,
+    itemLabel: (T) -> String,
+    onSelect: (T) -> Unit
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            items.forEach { item ->
+                FilterChip(
+                    selected = item == selectedItem,
+                    onClick = { onSelect(item) },
+                    label = { Text(itemLabel(item)) }
+                )
+            }
+        }
+    }
+    HorizontalDivider()
 }

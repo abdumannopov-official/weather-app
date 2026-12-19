@@ -75,3 +75,11 @@ enum class WindUnit(val key: String, val labelKey: String) {
             entries.find { it.key == key } ?: MS
     }
 }
+
+data class AppSettings(
+    val theme: AppTheme = AppTheme.SYSTEM,
+    val lang: String = "system",
+    val city: City = Cities.default,
+    val tempUnit: TempUnit = TempUnit.CELSIUS,
+    val windUnit: WindUnit = WindUnit.MS
+)
