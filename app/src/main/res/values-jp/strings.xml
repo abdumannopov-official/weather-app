@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">天気</string>
+    <string name="settings">設定</string>
+    <string name="back">戻る</string>
+    <string name="refresh">更新</string>
+    <string name="loading">読み込み中...</string>
+    <string name="error">読み込みエラー</string>
+    <string name="wind">風速</string>
+    <string name="humidity">湿度</string>
+    <string name="ms">m/s</string>
+    <string name="kmh">km/h</string>
+    <string name="mph">mph</string>
+    <string name="theme">テーマ</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="language">言語</string>
+    <string name="lang_system">システム</string>
+    <string name="temp_unit">温度の単位</string>
+    <string name="wind_unit">風速の単位</string>
+    <string name="city">都市</string>
+    <string name="save">保存</string>
+    <string name="week_forecast">週間予報</string>
+    <string name="w_clear">晴れ</string>
+    <string name="w_cloudy">曇り</string>
+    <string name="w_fog">霧</string>
+    <string name="w_rain">雨</string>
+    <string name="w_snow">雪</string>
+    <string name="w_storm">雷雨</string>
+    <string name="w_unknown">不明</string>
+    <string name="city_tashkent">タシュケント</string>
+    <string name="city_samarkand">サマルカンド</string>
+    <string name="city_moscow">モスクワ</string>
+    <string name="city_almaty">アルマトイ</string>
+    <string name="city_london">ロンドン</string>
+</resources>

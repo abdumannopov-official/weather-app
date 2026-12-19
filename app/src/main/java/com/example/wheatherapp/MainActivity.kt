@@ -1,5 +1,6 @@
 package com.example.wheatherapp
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,7 +12,10 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,12 +42,27 @@ class MainActivity : ComponentActivity() {
                 windUnit = windUnit
             )
 
-            val tr: (String) -> String = remember(currentLang) {
-                langManager.loadLanguage(currentLang)
-                val fn: (String) -> String = { key -> langManager.tr(key) }
-                fn
-            }
+//            // Для SettingsScreen пока оставляем tr
+//            val tr: (String) -> String = remember(currentLang) {
+//                langManager.loadLanguage(currentLang)
+//                val fn: (String) -> String = { key -> langManager.tr(key) }
+//                fn
+//            }
 
+            // Переключаем язык для stringResource(...)
+            val baseContext = LocalContext.current
+            val baseConfig = LocalConfiguration.current
+
+            val localizedContext = remember(currentLang, baseConfig) {
+                if (currentLang == "system") {
+                    baseContext
+                } else {
+                    val tag = currentLang.replace("_", "-")
+                    val config = Configuration(baseConfig)
+                    config.setLocale(Locale.forLanguageTag(tag))
+                    baseContext.createConfigurationContext(config)
+                }
+            }
             val darkTheme = when (currentTheme) {
                 AppTheme.SYSTEM -> isSystemInDarkTheme()
                 AppTheme.LIGHT -> false
@@ -52,7 +71,6 @@ class MainActivity : ComponentActivity() {
 
             var weatherState by remember { mutableStateOf<WeatherUiState>(WeatherUiState.Loading) }
             val scope = rememberCoroutineScope()
-
 
             fun loadWeather() {
                 weatherState = WeatherUiState.Loading
@@ -70,39 +88,40 @@ class MainActivity : ComponentActivity() {
                 loadWeather()
             }
 
-            MaterialTheme(
-                colorScheme = if (darkTheme) darkColorScheme() else lightColorScheme()
-            ) {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
+            CompositionLocalProvider(LocalContext provides localizedContext) {
+                MaterialTheme(
+                    colorScheme = if (darkTheme) darkColorScheme() else lightColorScheme()
                 ) {
-                    if (showSettings) {
-                        SettingsScreen(
-                            tr = tr,
-                            availableLangs = langManager.getAvailableLanguages(),
-                            settings = settings,
-                            onSettingsChange = { new ->
-                                scope.launch {
-                                    if (new.theme != settings.theme) prefs.setTheme(new.theme)
-                                    if (new.lang != settings.lang) prefs.setLanguage(new.lang)
-                                    if (new.city.id != settings.city.id) prefs.setCityId(new.city.id)
-                                    if (new.tempUnit != settings.tempUnit) prefs.setTempUnit(new.tempUnit)
-                                    if (new.windUnit != settings.windUnit) prefs.setWindUnit(new.windUnit)
-                                }
-                            },
-                            onBack = { showSettings = false }
-                        )
-                    } else {
-                        WeatherScreen(
-                            tr = tr,
-                            city = selectedCity,
-                            tempUnit = tempUnit,
-                            windUnit = windUnit,
-                            state = weatherState,
-                            onRefresh = { loadWeather() },
-                            onOpenSettings = { showSettings = true }
-                        )
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                        if (showSettings) {
+                            SettingsScreen(
+//                                tr = tr,
+                                availableLangs = langManager.getAvailableLanguages(),
+                                settings = settings,
+                                onSettingsChange = { new ->
+                                    scope.launch {
+                                        if (new.theme != settings.theme) prefs.setTheme(new.theme)
+                                        if (new.lang != settings.lang) prefs.setLanguage(new.lang)
+                                        if (new.city.id != settings.city.id) prefs.setCityId(new.city.id)
+                                        if (new.tempUnit != settings.tempUnit) prefs.setTempUnit(new.tempUnit)
+                                        if (new.windUnit != settings.windUnit) prefs.setWindUnit(new.windUnit)
+                                    }
+                                },
+                                onBack = { showSettings = false }
+                            )
+                        } else {
+                            WeatherScreen(
+                                city = selectedCity,
+                                tempUnit = tempUnit,
+                                windUnit = windUnit,
+                                state = weatherState,
+                                onRefresh = { loadWeather() },
+                                onOpenSettings = { showSettings = true }
+                            )
+                        }
                     }
                 }
             }

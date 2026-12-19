@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">天气</string>
+    <string name="settings">设置</string>
+    <string name="back">返回</string>
+    <string name="refresh">刷新</string>
+    <string name="loading">加载中...</string>
+    <string name="error">加载失败</string>
+    <string name="wind">风速</string>
+    <string name="humidity">湿度</string>
+    <string name="ms">米/秒</string>
+    <string name="kmh">公里/时</string>
+    <string name="mph">英里/时</string>
+    <string name="theme">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="language">语言</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="temp_unit">温度单位</string>
+    <string name="wind_unit">风速单位</string>
+    <string name="city">城市</string>
+    <string name="save">保存</string>
+    <string name="week_forecast">未来7天</string>
+    <string name="w_clear">晴</string>
+    <string name="w_cloudy">多云</string>
+    <string name="w_fog">雾</string>
+    <string name="w_rain">雨</string>
+    <string name="w_snow">雪</string>
+    <string name="w_storm">雷暴</string>
+    <string name="w_unknown">未知</string>
+    <string name="city_tashkent">塔什干</string>
+    <string name="city_samarkand">撒马尔罕</string>
+    <string name="city_moscow">莫斯科</string>
+    <string name="city_almaty">阿拉木图</string>
+    <string name="city_london">伦敦</string>
+</resources>

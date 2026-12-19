@@ -12,6 +12,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -19,7 +20,6 @@ import androidx.compose.ui.unit.sp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WeatherScreen(
-    tr: (String) -> String,
     city: City,
     tempUnit: TempUnit,
     windUnit: WindUnit,
@@ -30,10 +30,13 @@ fun WeatherScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(tr("app_name")) },
+                title = {},
                 actions = {
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Default.Settings, contentDescription = tr("settings"))
+                        Icon(
+                            Icons.Default.Settings,
+                            contentDescription = stringResource(R.string.settings)
+                        )
                     }
                 }
             )
@@ -51,12 +54,11 @@ fun WeatherScreen(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(24.dp),
-
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = tr(city.nameKey),
+                    text = stringResource(city.nameRes),
                     style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -67,18 +69,18 @@ fun WeatherScreen(
                     is WeatherUiState.Loading -> {
                         CircularProgressIndicator()
                         Spacer(modifier = Modifier.height(12.dp))
-                        Text(tr("loading"))
+                        Text(stringResource(R.string.loading))
                     }
 
                     is WeatherUiState.Error -> {
                         Text(
-                            text = tr("error"),
+                            text = stringResource(R.string.error),
                             color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.titleMedium
                         )
                         Spacer(modifier = Modifier.height(16.dp))
                         Button(onClick = onRefresh) {
-                            Text(tr("refresh"))
+                            Text(stringResource(R.string.refresh))
                         }
                     }
 
@@ -91,7 +93,7 @@ fun WeatherScreen(
                         )
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = tr(WeatherApi.weatherCodeToKey(data.weatherCode)),
+                            text = stringResource(WeatherApi.weatherCodeToRes(data.weatherCode)),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.primary
                         )
@@ -106,16 +108,19 @@ fun WeatherScreen(
                                 horizontalArrangement = Arrangement.SpaceEvenly
                             ) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text(tr("wind"), style = MaterialTheme.typography.labelLarge)
+                                    Text(
+                                        stringResource(R.string.wind),
+                                        style = MaterialTheme.typography.labelLarge
+                                    )
                                     Spacer(modifier = Modifier.height(4.dp))
                                     Text(
-                                        "${data.windSpeed} ${tr(windUnit.labelKey)}",
+                                        "${data.windSpeed} ${stringResource(windUnit.labelRes)}",
                                         style = MaterialTheme.typography.titleMedium
                                     )
                                 }
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(
-                                        tr("humidity"),
+                                        stringResource(R.string.humidity),
                                         style = MaterialTheme.typography.labelLarge
                                     )
                                     Spacer(modifier = Modifier.height(4.dp))
@@ -131,7 +136,7 @@ fun WeatherScreen(
                             Spacer(modifier = Modifier.height(28.dp))
 
                             Text(
-                                text = tr("week_forecast"),
+                                text = stringResource(R.string.week_forecast),
                                 style = MaterialTheme.typography.titleMedium,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -143,7 +148,7 @@ fun WeatherScreen(
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 items(data.daily) { day ->
-                                    DailyForecastCard(day = day, tr = tr)
+                                    DailyForecastCard(day = day)
                                 }
                             }
                         }
@@ -155,10 +160,7 @@ fun WeatherScreen(
 }
 
 @Composable
-private fun DailyForecastCard(
-    day: DailyForecast,
-    tr: (String) -> String
-) {
+private fun DailyForecastCard(day: DailyForecast) {
     val parts = day.date.split("-")
     val shortDate = if (parts.size == 3) "${parts[2]}.${parts[1]}" else day.date
 
@@ -178,7 +180,7 @@ private fun DailyForecastCard(
                 fontWeight = FontWeight.SemiBold
             )
             Text(
-                text = tr(WeatherApi.weatherCodeToKey(day.weatherCode)),
+                text = stringResource(WeatherApi.weatherCodeToRes(day.weatherCode)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary,
                 maxLines = 1

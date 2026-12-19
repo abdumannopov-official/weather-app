@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Météo</string>
+    <string name="settings">Paramètres</string>
+    <string name="back">Retour</string>
+    <string name="refresh">Actualiser</string>
+    <string name="loading">Chargement...</string>
+    <string name="error">Erreur de chargement</string>
+    <string name="wind">Vent</string>
+    <string name="humidity">Humidité</string>
+    <string name="ms">m/s</string>
+    <string name="theme">Thème</string>
+    <string name="theme_system">Système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="language">Langue</string>
+    <string name="lang_system">Système</string>
+    <string name="city">Ville</string>
+    <string name="save">Enregistrer</string>
+    <string name="week_forecast">Prévisions 7 jours</string>
+    <string name="w_clear">Clair</string>
+    <string name="w_cloudy">Nuageux</string>
+    <string name="w_fog">Brouillard</string>
+    <string name="w_rain">Pluie</string>
+    <string name="w_snow">Neige</string>
+    <string name="w_storm">Orage</string>
+    <string name="w_unknown">Inconnu</string>
+    <string name="temp_unit">Unité de température</string>
+    <string name="wind_unit">Unité de vent</string>
+    <string name="kmh">km/h</string>
+    <string name="mph">mph</string>
+    <string name="city_tashkent">Tachkent</string>
+    <string name="city_samarkand">Samarcande</string>
+    <string name="city_moscow">Moscou</string>
+    <string name="city_almaty">Almaty</string>
+    <string name="city_london">Londres</string>
+</resources>

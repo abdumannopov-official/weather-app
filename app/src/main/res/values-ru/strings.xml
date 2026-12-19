@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Погода</string>
+    <string name="settings">Настройки</string>
+    <string name="back">Назад</string>
+    <string name="refresh">Обновить</string>
+    <string name="loading">Загрузка...</string>
+    <string name="error">Ошибка загрузки</string>
+    <string name="wind">Ветер</string>
+    <string name="humidity">Влажность</string>
+    <string name="ms">м/с</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="language">Язык</string>
+    <string name="lang_system">Системный</string>
+    <string name="city">Город</string>
+    <string name="save">Сохранить</string>
+    <string name="w_clear">Ясно</string>
+    <string name="w_cloudy">Облачно</string>
+    <string name="w_fog">Туман</string>
+    <string name="w_rain">Дождь</string>
+    <string name="w_snow">Снег</string>
+    <string name="w_storm">Гроза</string>
+    <string name="w_unknown">Неизвестно</string>
+    <string name="week_forecast">На неделю</string>
+    <string name="temp_unit">Единицы температуры</string>
+    <string name="wind_unit">Единицы ветра</string>
+    <string name="kmh">км/ч</string>
+    <string name="mph">миль/ч</string>
+    <string name="city_tashkent">Ташкент</string>
+    <string name="city_samarkand">Самарканд</string>
+    <string name="city_moscow">Москва</string>
+    <string name="city_almaty">Алматы</string>
+    <string name="city_london">Лондон</string>
+</resources>

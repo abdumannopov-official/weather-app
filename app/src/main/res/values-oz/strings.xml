@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Об-ҳаво</string>
+    <string name="settings">Созламалар</string>
+    <string name="back">Орқага</string>
+    <string name="refresh">Янгилаш</string>
+    <string name="loading">Юкланмоқда...</string>
+    <string name="error">Юклашда хатолик</string>
+    <string name="wind">Шамол</string>
+    <string name="humidity">Намлик</string>
+    <string name="ms">м/с</string>
+    <string name="theme">Мавзу</string>
+    <string name="theme_system">Тизим</string>
+    <string name="theme_light">Ёруғ</string>
+    <string name="theme_dark">Қоронғи</string>
+    <string name="language">Тил</string>
+    <string name="lang_system">Тизим</string>
+    <string name="city">Шаҳар</string>
+    <string name="save">Сақлаш</string>
+    <string name="week_forecast">Ҳафталик об-ҳаво</string>
+    <string name="w_clear">Очиқ</string>
+    <string name="w_cloudy">Булутли</string>
+    <string name="w_fog">Туман</string>
+    <string name="w_rain">Ёмғир</string>
+    <string name="w_snow">Қор</string>
+    <string name="w_storm">Момақалдироқ</string>
+    <string name="w_unknown">Номаълум</string>
+    <string name="temp_unit">Ҳарорат бирлиги</string>
+    <string name="wind_unit">Шамол бирлиги</string>
+    <string name="kmh">км/соат</string>
+    <string name="mph">мил/соат</string>
+    <string name="city_tashkent">Тошкент</string>
+    <string name="city_samarkand">Самарқанд</string>
+    <string name="city_moscow">Москва</string>
+    <string name="city_almaty">Олмаота</string>
+    <string name="city_london">Лондон</string>
+</resources>

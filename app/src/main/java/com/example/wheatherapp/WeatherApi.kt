@@ -75,13 +75,13 @@ object WeatherApi {
         }
     }
 
-    fun weatherCodeToKey(code: Int): String = when (code) {
-        0 -> "w_clear"
-        1, 2, 3 -> "w_cloudy"
-        45, 48 -> "w_fog"
-        51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82 -> "w_rain"
-        71, 73, 75, 77, 85, 86 -> "w_snow"
-        95, 96, 99 -> "w_storm"
-        else -> "w_unknown"
+    fun weatherCodeToRes(code: Int): Int = when (code) {
+        0 -> R.string.w_clear
+        1, 2, 3 -> R.string.w_cloudy
+        45, 48 -> R.string.w_fog
+        51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82 -> R.string.w_rain
+        71, 73, 75, 77, 85, 86 -> R.string.w_snow
+        95, 96, 99 -> R.string.w_storm
+        else -> R.string.w_unknown
     }
 }

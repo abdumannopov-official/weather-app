@@ -1,9 +1,9 @@
 package com.example.wheatherapp
 
-enum class AppTheme(val key: String) {
-    SYSTEM("system"),
-    LIGHT("light"),
-    DARK("dark");
+enum class AppTheme(val key: String, val labelRes: Int) {
+    SYSTEM("system", R.string.theme_system),
+    LIGHT("light", R.string.theme_light),
+    DARK("dark", R.string.theme_dark);
 
     companion object {
         fun fromKey(key: String?): AppTheme =
@@ -13,19 +13,18 @@ enum class AppTheme(val key: String) {
 
 data class City(
     val id: String,
+    val nameRes: Int,
     val lat: Double,
     val lon: Double
-) {
-    val nameKey: String get() = "city_$id"
-}
+)
 
 object Cities {
     val list = listOf(
-        City("tashkent", 41.2995, 69.2401),
-        City("samarkand", 39.6542, 66.9597),
-        City("moscow", 55.7558, 37.6173),
-        City("almaty", 43.2220, 76.8512),
-        City("london", 51.5072, -0.1276)
+        City("tashkent", R.string.city_tashkent, 41.2995, 69.2401),
+        City("samarkand", R.string.city_samarkand, 39.6542, 66.9597),
+        City("moscow", R.string.city_moscow, 55.7558, 37.6173),
+        City("almaty", R.string.city_almaty, 43.2220, 76.8512),
+        City("london", R.string.city_london, 51.5072, -0.1276)
     )
 
     val default: City = list.first()
@@ -65,10 +64,10 @@ enum class TempUnit(val key: String, val symbol: String) {
     }
 }
 
-enum class WindUnit(val key: String, val labelKey: String) {
-    MS("ms", "ms"),
-    KMH("kmh", "kmh"),
-    MPH("mph", "mph");
+enum class WindUnit(val key: String, val labelRes: Int) {
+    MS("ms", R.string.ms),
+    KMH("kmh", R.string.kmh),
+    MPH("mph", R.string.mph);
 
     companion object {
         fun fromKey(key: String?): WindUnit =
